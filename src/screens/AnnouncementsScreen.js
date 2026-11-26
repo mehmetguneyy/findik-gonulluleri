@@ -23,6 +23,7 @@ import {
   deleteAnnouncement,
 } from '../services/announcementService';
 import { COLORS } from '../theme/colors';
+import { sendPushNotificationToAll } from '../services/notificationService';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -151,21 +152,22 @@ export default function AnnouncementsScreen({ role }) {
   };
 
   const handlePublish = async () => {
-    if (!title.trim() || !content.trim()) {
-      Alert.alert('Eksik Bilgi', 'Lütfen duyuru başlığı ve açıklamasını yazın.');
-      return;
-    }
+  if (!title.trim() || !content.trim()) {
+    Alert.alert('Eksik Bilgi', 'Lütfen duyuru başlığı ve açıklamasını yazın.');
+    return;
+  }
 
-    setUploading(true);
-    try {
-      await createAnnouncement(title, content, selectedImages);
-      resetForm();
-    } catch (error) {
-      Alert.alert('Hata', error.message);
-    } finally {
-      setUploading(false);
-    }
-  };
+  setUploading(true);
+  try {
+    await createAnnouncement(title, content, selectedImages);
+    await sendPushNotificationToAll(title, content);
+    resetForm();
+  } catch (error) {
+    Alert.alert('Hata', error.message);
+  } finally {
+    setUploading(false);
+  }
+};
 
   const handleDelete = (id) => {
     Alert.alert('Duyuruyu Sil', 'Bu duyuruyu silmek istediğinize emin misiniz?', [

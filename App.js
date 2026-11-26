@@ -5,6 +5,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { registerForPushNotificationsAsync } from './src/services/notificationService';
 
 import LoginScreen from './src/screens/LoginScreen';
 import WalletScreen from './src/screens/WalletScreen';
@@ -60,7 +61,10 @@ export default function App() {
   useEffect(() => {
     const loadSession = async () => {
       const savedRole = await AsyncStorage.getItem('user_role');
-      if (savedRole) setRole(savedRole);
+      if (savedRole) {
+        setRole(savedRole);
+        registerForPushNotificationsAsync(savedRole);
+      }
       setCheckingSession(false);
     };
     loadSession();
@@ -69,6 +73,7 @@ export default function App() {
   const handleLoginSuccess = async (selectedRole) => {
     await AsyncStorage.setItem('user_role', selectedRole);
     setRole(selectedRole);
+    registerForPushNotificationsAsync(selectedRole);
   };
 
   const handleLogout = async () => {
