@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Fındık Gönüllüleri",
+    "slug": "findik-gonulluleri",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo_icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/logo_icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F9F6EC"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F9F6EC",
+          "image": "./assets/logo_icon.png",
+          "imageWidth": 220
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.findikgonulluleri.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo_icon.png",
+        "backgroundColor": "#F9F6EC"
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "65a6416a-00ed-4b0a-87b1-125391b97f89"
+      }
+    }
+  }
+}
