@@ -16,46 +16,52 @@ Notifications.setNotificationHandler({
 
 // 1. Cihaz token'ını alır ve Firestore'a kaydeder
 export async function registerForPushNotificationsAsync(username = 'uye') {
-  if (!Device.isDevice) {
-    console.log('Bildirimler yalnızca fiziksel cihazlarda çalışır.');
-    return null;
-  }
+  try {
+    if (!Device.isDevice) {
+      return null;
+    }
 
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync('default', {
-      name: 'Dernek Duyuruları',
-      importance: Notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: '#2E7D32',
+    // 1. ÖNCE izin durumunu kontrol et ve iste
+    const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    let finalStatus = existingStatus;
+
+    if (existingStatus !== 'granted') {
+      const { status } = await Notifications.requestPermissionsAsync();
+      finalStatus = status;
+    }
+
+    if (finalStatus !== 'granted') {
+      alert('Bildirim izni verilmedi. Duyuruları kaçırmamak için ayarlardan izin verin.');
+      return null;
+    }
+
+    // 2. SONRA Android bildirim kanalını oluştur
+    if (Platform.OS === 'android') {
+      await Notifications.setNotificationChannelAsync('default', {
+        name: 'Dernek Duyuruları',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#2E7D32',
+      });
+    }
+
+    const projectId =
+      Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
+
+    const tokenData = await Notifications.getExpoPushTokenAsync({ projectId });
+    const token = tokenData.data;
+
+    await setDoc(doc(db, 'push_tokens', token), {
+      token,
+      username,
+      updatedAt: new Date().toISOString(),
     });
-  }
 
-  const { status: existingStatus } = await Notifications.getPermissionsAsync();
-  let finalStatus = existingStatus;
-
-  if (existingStatus !== 'granted') {
-    const { status } = await Notifications.requestPermissionsAsync();
-    finalStatus = status;
-  }
-
-  if (finalStatus !== 'granted') {
+    return token;
+  } catch (error) {
+    alert('Bildirim kayıt hatası: ' + error.message);
     return null;
   }
-
-  const projectId =
-    Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
-
-  const tokenData = await Notifications.getExpoPushTokenAsync({ projectId });
-  const token = tokenData.data;
-
-  // Token'ı benzersiz kimlik olarak Firestore'a kaydet
-  await setDoc(doc(db, 'push_tokens', token), {
-    token,
-    username,
-    updatedAt: new Date().toISOString(),
-  });
-
-  return token;
 }
 
 // 2. Kayıtlı tüm cihazlara toplu bildirim gönderir

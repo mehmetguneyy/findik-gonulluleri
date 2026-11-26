@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "828373268636",
+    "firebase_url": "https://findik-gonulluleri-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "findik-gonulluleri",
+    "storage_bucket": "findik-gonulluleri.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828373268636:android:22733d7a50aa820b875559",
+        "android_client_info": {
+          "package_name": "com.findikgonulluleri.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRWX3JNfUOu4VnawRmqCD0RoH3105wSi4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

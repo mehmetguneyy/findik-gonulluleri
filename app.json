@@ -11,7 +11,8 @@
       "resizeMode": "contain",
       "backgroundColor": "#F9F6EC"
     },
-    "plugins": [
+   "plugins": [
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
@@ -22,12 +23,13 @@
       ]
     ],
     "android": {
-      "package": "com.findikgonulluleri.app",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/logo_icon.png",
-        "backgroundColor": "#F9F6EC"
-      }
-    },
+  "package": "com.findikgonulluleri.app",
+  "googleServicesFile": "./google-services.json",
+  "adaptiveIcon": {
+    "foregroundImage": "./assets/logo_icon.png",
+    "backgroundColor": "#F9F6EC"
+  }
+},
     "extra": {
       "eas": {
         "projectId": "65a6416a-00ed-4b0a-87b1-125391b97f89"
