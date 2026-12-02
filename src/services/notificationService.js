@@ -8,7 +8,8 @@ import { db } from '../config/firebaseConfig';
 // Uygulama açıkken de bildirimlerin üstte görünmesini sağlar
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
   }),
@@ -79,13 +80,14 @@ export async function sendPushNotificationToAll(title, body) {
 
     if (tokens.length === 0) return;
 
-    const messages = tokens.map((pushToken) => ({
-      to: pushToken,
-      sound: 'default',
-      title: `📢 ${title}`,
-      body: body,
-      data: { type: 'announcement' },
-    }));
+   const messages = tokens.map((pushToken) => ({
+  to: pushToken,
+  sound: 'default',
+  channelId: 'default',
+  title: `📢 ${title}`,
+  body: body,
+  data: { type: 'announcement' },
+}));
 
     // Expo Push API'ye 100'lü gruplar halinde gönder
     for (let i = 0; i < messages.length; i += 100) {
